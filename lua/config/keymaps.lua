@@ -1,10 +1,9 @@
 local M = {
     setup = function()
-        -- Code formatter.
-        vim.keymap.set("n", "<leader>fl", function()
-            require("conform").format({ bufnr = vim.api.nvim_get_current_buf() })
-        end)
-    end,
-}
+        -- Easier exit from terminal.
+        vim.keymap.set('t', '<Esc>', [[<C-\><C-n>]], { silent = true })
 
+        -- Buffer manipulation
+    end
+}
 return M

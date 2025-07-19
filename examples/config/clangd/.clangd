@@ -1,0 +1,36 @@
+# Example clangd project config.
+# Copy to a project root as `.clangd` (applies to every file under that folder),
+# or to ~/.config/clangd/config.yaml for settings that apply to all projects.
+# Full reference: https://clangd.llvm.io/config
+# Changes take effect immediately, no restart needed.
+
+CompileFlags:
+  # Folder that contains compile_commands.json (not the file itself).
+  # Relative to this file. Leave out to search parent folders + build/ (default).
+  CompilationDatabase: build
+  # Flags appended to every compile command.
+  Add: [-std=c++20, -Wall, -Wextra]
+  # Flags clangd doesn't understand (usually GCC-only). `*` matches a prefix.
+  Remove: [-mno-direct-extern-access, -fconcepts-diagnostics-depth=*]
+
+Diagnostics:
+  # Warn about #includes that aren't used.
+  UnusedIncludes: Strict
+  ClangTidy:
+    Add: [modernize-*, bugprone-*]
+    Remove: [modernize-use-trailing-return-type]
+
+InlayHints:
+  # Inline hints like parameter names and deduced types (off here).
+  Enabled: No
+
+# ---------------------------------------------------------------------------
+# A second "fragment" (after ---) can apply only to some files, using If.
+# Paths are regexes, relative to this file. Uncomment to try:
+#
+# ---
+# If:
+#   PathMatch: .*\.c
+# CompileFlags:
+#   Add: [-std=c17]
+#   Remove: [-std=c++20]
